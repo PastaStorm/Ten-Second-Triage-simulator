@@ -58,6 +58,8 @@ const FeedbackCard: FunctionComponent = () => {
   if (currentPatientId === undefined) return <></>
   if (patient === undefined) return <></>
 
+  const noPrioritySelected = patient.assignedCode === undefined || patient.assignedCode === 0
+
   const feedback = TST.getFeedback(patient)
   const [firstFeedback] = feedback
   const reasonIndex = feedback.findIndex(fb => [
@@ -72,7 +74,9 @@ const FeedbackCard: FunctionComponent = () => {
   ].includes(fb))
 
   const lines: string[] = []
-  if (feedback.length > 0) {
+  if (noPrioritySelected) {
+    lines.push(t('You must select a priority to review the feedback.'))
+  } else if (feedback.length > 0) {
     if (reasonIndex > 0) {
       lines.push(`${feedbackToString(firstFeedback)}: ${feedbackToString(feedback[reasonIndex])}`)
       feedback.forEach((fb, idx) => {
