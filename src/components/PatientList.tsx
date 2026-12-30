@@ -31,10 +31,9 @@ interface PatientDotProps {
   active?: boolean
   patient: Patient
   onSelect: (id: number) => void
-  reveal: boolean
 }
 
-const PatientDot: FunctionComponent<PatientDotProps> = ({ active, patient, onSelect, reveal }) => {
+const PatientDot: FunctionComponent<PatientDotProps> = ({ active, patient, onSelect }) => {
   const assignedCode = patient.assignedCode ?? 0
   const cls = cx(
     'inline-block m-0.5 appearance-none cursor-pointer',
@@ -44,10 +43,8 @@ const PatientDot: FunctionComponent<PatientDotProps> = ({ active, patient, onSel
   const hasIncorrectFeedback = TST.getFeedback(patient).some((fb) => INCORRECT_FEEDBACK.has(fb))
   const wrong = assignedCode !== 0 && (patient.code !== assignedCode || hasIncorrectFeedback)
 
-  let icon = 'circle'
-  if (assignedCode === 0) {
-    icon = 'help'
-  } else if (reveal) {
+  let icon = 'help'
+  if (assignedCode !== 0) {
     icon = wrong ? 'cancel' : 'check_circle'
   }
 
@@ -124,7 +121,6 @@ const PatientList: FunctionComponent = () => {
             patient={patient}
             onSelect={onSelect}
             active={currentPatientId === patient.id}
-            reveal={revealCodes}
           />
         ))}
       </div>
