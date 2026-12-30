@@ -22,6 +22,7 @@ export const uiSlice = createSlice({
   reducers: {
     setCurrentPatient: (state, { payload: id }: PayloadAction<number | undefined>) => {
       state.currentPatient = id
+      state.revealFeedback = false
     },
     openModal: (state, { payload: id }: PayloadAction<string>) => {
       state.currentModal = id
