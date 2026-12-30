@@ -2,7 +2,7 @@ import { type FunctionComponent } from 'preact'
 import { codeToColor, cx } from '../utils'
 import Card, { CardHeader } from './Card'
 import { allPatients, useAppDispatch, useAppSelector } from '../store'
-import { setCurrentPatient, toggleFeedback } from '../store/ui'
+import { setCurrentPatient } from '../store/ui'
 import { useGame, useHotkey } from '../hooks'
 import Icon from './Icon'
 import { type Code, Feedback, type Patient, TST } from '../algorithm'
@@ -75,7 +75,6 @@ const PatientList: FunctionComponent = () => {
   const { t } = useTranslation()
   const currentPatientId = useAppSelector((state) => state.ui.currentPatient)
   const patients = useAppSelector(allPatients)
-  const revealCodes = useAppSelector((state) => state.ui.revealFeedback)
   const dispatch = useAppDispatch()
 
   const changePatient = useCallback((by: number) => {
@@ -94,25 +93,9 @@ const PatientList: FunctionComponent = () => {
     dispatch(setCurrentPatient(id))
   }
 
-  const onToggleFeedback = (): void => {
-    dispatch(toggleFeedback())
-  }
-
   return (
     <Card className="mb-6">
-      <CardHeader title={t('Casualties (click on a dot to start).')}>
-        <button
-          className="cursor-pointer"
-          title={revealCodes ? t('Hide correct triage codes') : t('Show correct triage codes')}
-          aria-label={revealCodes ? t('Hide correct triage codes') : t('Show correct triage codes')}
-          onClick={onToggleFeedback}
-        >
-          <Icon
-            n={revealCodes ? 'visibility_off' : 'visibility'}
-            className="text-4xl leading-4 align-middle"
-          />
-        </button>
-      </CardHeader>
+      <CardHeader title={t('Casualties (click on a dot to start).')} />
       <div className="p-2 max-h-36 overflow-scroll flex justify-items-center justify-center flex-wrap">
         {patients.length === 0 && <SkeletonPatientList />}
         {patients.map((patient) => (
