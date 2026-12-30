@@ -3,9 +3,13 @@ import { type TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux
 import { LS_PATIENTS, LS_UI, persistMiddleware } from './persistMiddleware'
 import patients from './patients'
 import ui from './ui'
+import { INFO_MODAL_ID } from '../components/modals/InfoModal'
 
 const patientsState = JSON.parse(localStorage.getItem(LS_PATIENTS) ?? 'null') ?? undefined
-const uiState = JSON.parse(localStorage.getItem(LS_UI) ?? 'null') ?? undefined
+const savedUiState = JSON.parse(localStorage.getItem(LS_UI) ?? 'null')
+const uiState = savedUiState
+  ? { ...savedUiState, currentModal: INFO_MODAL_ID }
+  : undefined
 
 export const store = configureStore({
   preloadedState: {
