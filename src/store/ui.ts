@@ -1,6 +1,7 @@
 import { type PayloadAction, createSlice } from '@reduxjs/toolkit'
 import i18n, { type Locale } from '../i18n'
 import { clearPatients } from './patients'
+import { INFO_MODAL_ID } from '../components/modals/InfoModal'
 
 interface UIState {
   currentPatient?: number
@@ -10,6 +11,7 @@ interface UIState {
 }
 
 const initialState: UIState = {
+  currentModal: INFO_MODAL_ID,
   revealFeedback: false,
   locale: 'en'
 }
