@@ -27,9 +27,10 @@ const InfoModal: FunctionComponent = () => (
       <h3 className="text-2xl font-black mt-4 mb-2">How it works</h3>
       <ol className="mb-2 pl-2 list-disc list-inside">
         <li>
-          Click <strong><Icon n="add" className='text-xl/6 align-bottom' /> New
-          disaster</strong> (or <strong><Icon n="restart_alt" className='text-xl/6 align-bottom' /> New
-          disaster</strong> in the top toolbar) to generate a new set of casualties.
+          Close this window using the <strong><Icon n="close" className='text-xl/6 align-bottom' /></strong> button
+          in the top-right corner, then click <strong><Icon n="add" className='text-xl/6 align-bottom' /> New
+          disaster</strong> (or <strong><Icon n="restart_alt" className='text-xl/6 align-bottom' /></strong> in
+          the simulator’s top toolbar) to generate a new set of casualties.
         </li>
         <li>
           Select any dot in the casualty list to open that casualty’s triage
