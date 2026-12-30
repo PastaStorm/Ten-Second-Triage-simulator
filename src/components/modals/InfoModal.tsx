@@ -21,7 +21,8 @@ const InfoModal: FunctionComponent = () => (
           rel="noopener noreferrer"
         >
           Ten Second Triage (TST) tool
-        </a>.
+        </a>
+        . <strong>Please ensure you have a copy of the TST tool to hand before proceeding.</strong>
       </p>
       <h3 className="text-2xl font-black mt-4 mb-2">How it works</h3>
       <ol className="mb-2 pl-2 list-disc list-inside">
@@ -32,8 +33,8 @@ const InfoModal: FunctionComponent = () => (
         </li>
         <li>
           Select any dot in the casualty list to open that casualty’s triage
-          tag. Once you assign a priority, the dot’s colour updates to reflect
-          your choice.
+          tag. Once you assign a priority and actions, the dot updates with a
+          tick or cross to show whether your triage was correct.
         </li>
         <li>
           Follow the TST flowchart to assess each casualty’s characteristics,
@@ -68,8 +69,8 @@ const InfoModal: FunctionComponent = () => (
         </li>
         <li>
           Use <Icon n="visibility" className='text-xl/6 align-bottom' /> in the
-          casualty list to reveal your results and view individual clinical
-          feedback beneath each triage tag.
+          feedback box beneath each triage tag to reveal detailed clinical
+          feedback.
         </li>
       </ol>
       <h3 className="text-2xl font-black mt-4 mb-2">About the project</h3>
