@@ -90,15 +90,14 @@ class TriageScoringTool {
   getVisualDescription (patient: Patient): string {
     const seed = patient.id
     const sex = seed % 2 === 0 ? 'male' : 'female'
-    const pronoun = sex === 'male' ? 'his' : 'her'
 
     let subject: string
     if (patient.age < 2) {
-      subject = `An infant (${sex})`
+      subject = `An infant/toddler appearing under 2 years (${sex})`
     } else if (patient.age < 12) {
       subject = `A ${sex} child`
     } else if (patient.age < 18) {
-      subject = `A teenage ${sex}`
+      subject = `A young ${sex} (teenager)`
     } else if (patient.age >= 65) {
       subject = `An elderly ${sex}`
     } else {
@@ -109,16 +108,16 @@ class TriageScoringTool {
     if (patient.age < 2) {
       posture = [
         'being held near the scene',
-        'lying on a blanket on the ground',
-        'wrapped in a jacket beside the walkway'
+        'resting on a blanket near the walkway',
+        'wrapped in a thermal blanket beside the walkway'
       ][seed % 3]
     } else {
       const lyingPostures = [
-        'lying on the floor',
-        'lying curled on their side',
-        'lying flat on their back',
-        'lying near the edge of the walkway',
-        'slumped against the wall'
+        'lying on the ground',
+        'lying on one side',
+        'lying supine on the ground',
+        'near the edge of the walkway',
+        'slumped against a wall'
       ]
       const seatedPostures = [
         'seated on the ground',
@@ -138,23 +137,24 @@ class TriageScoringTool {
       }
       posture = availablePostures[seed % availablePostures.length]
     }
+
     const generalCues = [
-      `with superficial grazes to ${pronoun} palms`,
-      `covered in dust and holding ${pronoun} shoulder`,
-      `with minor cuts on ${pronoun} forearm`,
+      'with minor abrasions to the hands',
+      'covered in dust and holding one shoulder',
+      'with minor cuts on the forearm',
       'appearing shaken with no obvious major wounds',
-      `nursing a bruised ankle and smeared with soot`,
-      `with a small graze across ${pronoun} forehead`,
-      `holding ${pronoun} wrist and looking dazed`
+      'nursing a bruised ankle and smeared with soot',
+      'with a small graze on the forehead',
+      'holding one wrist and looking dazed'
     ]
 
     const torsoCues = [
-      `clutching ${pronoun} chest with torn clothing`,
-      `holding a hand over ${pronoun} abdomen`,
-      `with a rip in ${pronoun} jacket over the torso`,
-      `guarding ${pronoun} ribs and wincing`,
-      `leaning forward with both hands pressed to ${pronoun} stomach`,
-      `with damaged clothing across ${pronoun} back and shoulder`
+      'holding one hand over the chest',
+      'guarding the abdomen',
+      'with damaged outer clothing over the torso',
+      'guarding the ribs and wincing',
+      'leaning forward holding the stomach',
+      'with scuff marks across the upper back and shoulder'
     ]
 
     const sharedResponsiveCues = [...generalCues, ...torsoCues]
@@ -162,22 +162,22 @@ class TriageScoringTool {
     let injuryCue: string
     if (patient.severeBleeding) {
       const severeBleedingCues = [
-        `with blood soaking through ${pronoun} clothing`,
-        `holding ${pronoun} right thigh with dark staining on ${pronoun} trousers`,
-        `with a blood-stained sleeve pressed against ${pronoun} arm`,
-        `with pooling blood visible near ${pronoun} lower leg`,
-        `clutching a blood-soaked cloth to ${pronoun} upper leg`,
-        `with dark wet patches spreading across ${pronoun} jacket`
+        'with heavy bleeding visible on the outer clothing',
+        'applying pressure to a heavily bleeding leg wound',
+        'with heavy bleeding from the upper arm',
+        'with significant blood loss visible near the lower leg',
+        'holding a dressing over a heavily bleeding thigh wound',
+        'with heavy bleeding visible on the sleeve'
       ]
       injuryCue = severeBleedingCues[(seed >> 1) % severeBleedingCues.length]
     } else if (!patient.breathing || !patient.talking) {
       const unresponsiveCues = [
         'with eyes closed and appearing very still',
-        'not responding to the noise around them',
-        'lying quietly with dust and debris on their clothes',
-        'looking pale and unresponsive to nearby shouting',
-        `motionless with ${pronoun} head tilted to one side`,
-        'making no sound and showing no obvious movement'
+        'not responding to nearby voices',
+        'quiet and covered in dust and debris',
+        'looking pale and unresponsive to verbal commands',
+        'motionless on the ground',
+        'making no sound and showing no movement'
       ]
       injuryCue = unresponsiveCues[(seed >> 1) % unresponsiveCues.length]
     } else {
