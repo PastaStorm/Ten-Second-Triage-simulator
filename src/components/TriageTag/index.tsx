@@ -76,22 +76,22 @@ const TriageTag: FunctionComponent = () => {
       </div>
 
       <TagRow>
-        <TagCell title={t('Breathing')} span={4}>
-          {patient.revealedBreathing ? (patient.breathing ? t('Yes') : t('No')) : '--'}
-        </TagCell>
         <TagCell title={t('Can walk?')} span={4}>
           {patient.revealedWalking ? (patient.canWalk ? t('Yes') : t('No')) : '--'}
         </TagCell>
         <TagCell title={t('Severe bleeding?')} span={4}>
           {patient.revealedBleeding ? (patient.severeBleeding ? t('Yes') : t('No')) : '--'}
         </TagCell>
-      </TagRow>
-      <TagRow>
         <TagCell title={t('Talking?')} span={4}>
           {patient.revealedTalking ? (patient.talking ? t('Yes') : t('No')) : '--'}
         </TagCell>
+      </TagRow>
+      <TagRow>
         <TagCell title={t('Torso penetrating injury; front or rear?')} span={8}>
           {patient.revealedPenetrating ? (patient.penetratingTorsoInjury ? t('Yes') : t('No')) : '--'}
+        </TagCell>
+        <TagCell title={t('Breathing')} span={4}>
+          {patient.revealedBreathing ? (patient.breathing ? t('Yes') : t('No')) : '--'}
         </TagCell>
       </TagRow>
 
