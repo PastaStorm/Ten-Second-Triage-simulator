@@ -68,7 +68,7 @@ const TriageTag: FunctionComponent = () => {
       </TagRow>
 
       <h4 className='text-xs font-bold uppercase tracking-wider text-gray-500 mt-3 mb-1 px-1'>
-        {t('Characteristics')}
+        {t('Assessment')}
       </h4>
       <div className='grid grid-cols-5 h-20 text-white gap-1 mb-2'>
         <TagTool title={t('Check walking')} label={t('Walking?')} id='reveal-walking' onClick={() => toggleRevealCharacteristic('Walking')} active={patient.revealedWalking} bgColor='bg-blue-600' />
