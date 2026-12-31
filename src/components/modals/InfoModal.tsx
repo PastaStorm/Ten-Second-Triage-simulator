@@ -77,7 +77,7 @@ const InfoModal: FunctionComponent = () => (
       <h3 className="text-2xl font-black mt-4 mb-2">About the project</h3>
       <p className="mb-2">
         NHS TST Simulator is an open-source project. You can view the source
-        code, report issues, or leave feedback in the{' '}
+        code in the{' '}
         <a
           className="underline underline-offset-2"
           href="https://github.com"
@@ -85,8 +85,17 @@ const InfoModal: FunctionComponent = () => (
           rel="noopener noreferrer"
         >
           GitHub repository
-        </a>.
-        You are currently running version {COMMIT_HASH}.
+        </a>
+        , or report issues and leave feedback via our{' '}
+        <a
+          className="underline underline-offset-2"
+          href="https://cloud.microsoft"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          online feedback form
+        </a>
+        . You are currently running version {COMMIT_HASH}.
       </p>
       <p className="mb-2">
         Copyright © 2023 Alberto Coscia. Released under the GNU Affero General
