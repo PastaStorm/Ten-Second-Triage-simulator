@@ -52,7 +52,7 @@ const InfoModal: FunctionComponent = () => (
           <strong>Key exceptions:</strong> As outlined in the{' '}
           <a
             className="underline underline-offset-2"
-            href="https://england.nhs.uk"
+            href="https://www.england.nhs.uk/wp-content/uploads/2018/12/naru-tst-non-clinical-responders-supplementary-information.pdf"
             target="_blank"
             rel="noopener noreferrer"
           >
