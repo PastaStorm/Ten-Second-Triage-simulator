@@ -113,7 +113,7 @@ const TriageTag: FunctionComponent = () => {
       )}
 
       <h4 className='text-xs font-bold uppercase tracking-wider text-gray-500 mt-4 mb-1 px-1'>
-        {t('Actions')}
+        {t('Interventions')}
       </h4>
       <div className='grid grid-cols-3 h-20 text-white gap-1 mb-2'>
         <TagTool title={t('Apply pressure / tourniquet / packing')} label={t('Apply pressure / tourniquet / packing')} id='action-bleeding' onClick={() => toggleActionButton('Bleeding')} active={patient.actionBleeding} bgColor={patient.actionBleeding ? 'bg-red-600' : 'bg-blue-600'} />
