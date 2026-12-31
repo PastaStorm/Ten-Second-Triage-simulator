@@ -57,7 +57,7 @@ const TriageTag: FunctionComponent = () => {
   const hasRow2Answers = patient.revealedPenetrating || patient.revealedBreathing
 
   return (
-    <Card className='h-min'>
+    <Card className='h-min' key={patient.id}>
       <TagRow border>
         <TagCell title={t('Triage tag')} span={9} wrap>
           <p className='text-sm md:text-base font-normal text-gray-800 leading-snug'>
