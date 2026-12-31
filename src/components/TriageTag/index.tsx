@@ -59,12 +59,11 @@ const TriageTag: FunctionComponent = () => {
   return (
     <Card className='h-min' key={patient.id}>
       <TagRow border>
-        <TagCell title={t('Initial impression')} span={9} wrap>
+        <TagCell title={t('Initial impression')} span={12} wrap>
           <p className='text-sm md:text-base font-normal text-gray-800 leading-snug'>
             {TST.getVisualDescription(patient)}
           </p>
         </TagCell>
-        <TagCell title={t('Age')} span={3}>{t('{{age}} yrs', { age: patient.age })}</TagCell>
       </TagRow>
 
       <h4 className='text-xs font-bold uppercase tracking-wider text-gray-500 mt-3 mb-1 px-1'>
