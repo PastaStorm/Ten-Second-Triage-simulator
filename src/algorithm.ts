@@ -63,16 +63,16 @@ export enum Feedback {
 class TriageScoringTool {
   newPatient (id?: number): Patient {
     const age = randomInt(0, 80)
-    const breathing = randomBool(0.97)
-    const canWalk = breathing && age >= 2 ? randomBool(0.35) : false
+    const breathing = randomBool(0.90)
+    const canWalk = breathing && age >= 2 ? randomBool(0.397) : false
     const patient = {
       id: id ?? randomInt(0, 500),
       age,
       canWalk,
-      severeBleeding: breathing ? randomBool(0.2) : false,
-      talking: canWalk ? true : (breathing ? randomBool(0.85) : false),
+      severeBleeding: breathing ? randomBool(0.14) : false,
+      talking: canWalk ? true : (breathing ? randomBool(0.87) : false),
       breathing,
-      penetratingTorsoInjury: randomBool(0.15),
+      penetratingTorsoInjury: randomBool(0.242),
       code: Code.P2,
       revealedWalking: false,
       revealedBleeding: false,
