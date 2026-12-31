@@ -16,7 +16,7 @@ const InfoModal: FunctionComponent = () => (
         View the official NHS England{' '}
         <a
           className="underline underline-offset-2"
-          href="https://www.england.nhs.uk/wp-content/uploads/2023/04/PRN00365iv-ten-second-triage-tool-april-2023.pdf"
+          href="https://england.nhs.uk"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -38,7 +38,7 @@ const InfoModal: FunctionComponent = () => (
           tick or cross to show whether your triage was correct.
         </li>
         <li>
-          Follow the TST flowchart to assess each casualty,
+          Follow the TST flowchart to assess each casualty’s characteristics,
           perform any required life-saving interventions, and assign a priority.
         </li>
         <li>
@@ -52,7 +52,7 @@ const InfoModal: FunctionComponent = () => (
           <strong>Key exceptions:</strong> As outlined in the{' '}
           <a
             className="underline underline-offset-2"
-            href="https://www.england.nhs.uk/wp-content/uploads/2018/12/naru-tst-non-clinical-responders-supplementary-information.pdf"
+            href="https://england.nhs.uk"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -63,7 +63,7 @@ const InfoModal: FunctionComponent = () => (
           old are automatically triaged as <strong>P1 (Red)</strong>.
         </li>
         <li>
-          <strong>Life Saving Interventions:</strong> Apply direct pressure, a
+          <strong>Immediate actions:</strong> Apply direct pressure, a
           tourniquet, or wound packing for severe bleeding; place non-talking
           casualties in the recovery position; and perform CPR if not breathing
           (as resources allow).
@@ -77,7 +77,7 @@ const InfoModal: FunctionComponent = () => (
       <h3 className="text-2xl font-black mt-4 mb-2">About the project</h3>
       <p className="mb-2">
         NHS TST Simulator is an open-source project. You can view the source
-        code, report issues, or leave feedback in the{' '}
+        code in the{' '}
         <a
           className="underline underline-offset-2"
           href="https://github.com"
@@ -85,8 +85,17 @@ const InfoModal: FunctionComponent = () => (
           rel="noopener noreferrer"
         >
           GitHub repository
-        </a>.
-        You are currently running version {COMMIT_HASH}.
+        </a>
+        , or report issues and leave feedback via our{' '}
+        <a
+          className="underline underline-offset-2"
+          href="https://forms.cloud.microsoft/e/dWu8UkuzNE"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          online feedback form
+        </a>
+        . You are currently running version {COMMIT_HASH}.
       </p>
       <p className="mb-2">
         Copyright © 2023 Alberto Coscia. Released under the GNU Affero General
