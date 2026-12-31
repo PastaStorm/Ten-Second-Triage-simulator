@@ -58,7 +58,7 @@ const FeedbackCard: FunctionComponent = () => {
   if (currentPatientId === undefined) return <></>
   if (patient === undefined) return <></>
 
-  const noPrioritySelected = patient.assignedCode === undefined || patient.assignedCode === 0
+  const noPrioritySelected = patient.assignedCode === undefined
 
   const feedback = TST.getFeedback(patient)
   const [firstFeedback] = feedback
