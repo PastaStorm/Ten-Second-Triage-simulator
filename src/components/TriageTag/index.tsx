@@ -90,7 +90,7 @@ const TriageTag: FunctionComponent = () => {
         <TagCell title={t('Torso penetrating injury; front or rear?')} span={8}>
           {patient.revealedPenetrating ? (patient.penetratingTorsoInjury ? t('Yes') : t('No')) : '--'}
         </TagCell>
-        <TagCell title={t('Breathing')} span={4}>
+        <TagCell title={t('Breathing?')} span={4}>
           {patient.revealedBreathing ? (patient.breathing ? t('Yes') : t('No')) : '--'}
         </TagCell>
       </TagRow>
