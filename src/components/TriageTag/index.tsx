@@ -53,6 +53,9 @@ const TriageTag: FunctionComponent = () => {
   if (currentPatientId === undefined) return <></>
   if (patient === undefined) return <></>
 
+  const hasRow1Answers = patient.revealedWalking || patient.revealedBleeding || patient.revealedTalking
+  const hasRow2Answers = patient.revealedPenetrating || patient.revealedBreathing
+
   return (
     <Card className='h-min'>
       <TagRow border>
@@ -75,25 +78,39 @@ const TriageTag: FunctionComponent = () => {
         <TagTool title={t('Check breathing')} label={t('Breathing?')} id='reveal-breathing' onClick={() => toggleRevealCharacteristic('Breathing')} active={patient.revealedBreathing} bgColor='bg-blue-600' />
       </div>
 
-      <TagRow>
-        <TagCell title={t('Can walk?')} span={4}>
-          {patient.revealedWalking ? (patient.canWalk ? t('Yes') : t('No')) : '--'}
-        </TagCell>
-        <TagCell title={t('Severe bleeding?')} span={4}>
-          {patient.revealedBleeding ? (patient.severeBleeding ? t('Yes') : t('No')) : '--'}
-        </TagCell>
-        <TagCell title={t('Talking?')} span={4}>
-          {patient.revealedTalking ? (patient.talking ? t('Yes') : t('No')) : '--'}
-        </TagCell>
-      </TagRow>
-      <TagRow>
-        <TagCell title={t('Torso penetrating injury; front or rear?')} span={8}>
-          {patient.revealedPenetrating ? (patient.penetratingTorsoInjury ? t('Yes') : t('No')) : '--'}
-        </TagCell>
-        <TagCell title={t('Breathing?')} span={4}>
-          {patient.revealedBreathing ? (patient.breathing ? t('Yes') : t('No')) : '--'}
-        </TagCell>
-      </TagRow>
+      {hasRow1Answers && (
+        <TagRow>
+          {patient.revealedWalking && (
+            <TagCell title={t('Can walk?')} span={4}>
+              {patient.canWalk ? t('Yes') : t('No')}
+            </TagCell>
+          )}
+          {patient.revealedBleeding && (
+            <TagCell title={t('Severe bleeding?')} span={4}>
+              {patient.severeBleeding ? t('Yes') : t('No')}
+            </TagCell>
+          )}
+          {patient.revealedTalking && (
+            <TagCell title={t('Talking?')} span={4}>
+              {patient.talking ? t('Yes') : t('No')}
+            </TagCell>
+          )}
+        </TagRow>
+      )}
+      {hasRow2Answers && (
+        <TagRow>
+          {patient.revealedPenetrating && (
+            <TagCell title={t('Torso penetrating injury; front or rear?')} span={8}>
+              {patient.penetratingTorsoInjury ? t('Yes') : t('No')}
+            </TagCell>
+          )}
+          {patient.revealedBreathing && (
+            <TagCell title={t('Breathing?')} span={4}>
+              {patient.breathing ? t('Yes') : t('No')}
+            </TagCell>
+          )}
+        </TagRow>
+      )}
 
       <h4 className='text-xs font-bold uppercase tracking-wider text-gray-500 mt-4 mb-1 px-1'>
         {t('Actions')}
