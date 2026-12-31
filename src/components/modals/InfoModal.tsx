@@ -38,7 +38,7 @@ const InfoModal: FunctionComponent = () => (
           tick or cross to show whether your triage was correct.
         </li>
         <li>
-          Follow the TST flowchart to assess each casualty’s characteristics,
+          Follow the TST flowchart to assess each casualty,
           perform any required life-saving interventions, and assign a priority.
         </li>
         <li>
@@ -63,7 +63,7 @@ const InfoModal: FunctionComponent = () => (
           old are automatically triaged as <strong>P1 (Red)</strong>.
         </li>
         <li>
-          <strong>Immediate actions:</strong> Apply direct pressure, a
+          <strong>Life Saving Interventions:</strong> Apply direct pressure, a
           tourniquet, or wound packing for severe bleeding; place non-talking
           casualties in the recovery position; and perform CPR if not breathing
           (as resources allow).
