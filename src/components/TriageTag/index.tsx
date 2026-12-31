@@ -63,6 +63,18 @@ const TriageTag: FunctionComponent = () => {
         </TagCell>
         <TagCell title={t('Age')} span={3}>{t('{{age}} yrs', { age: patient.age })}</TagCell>
       </TagRow>
+
+      <h4 className='text-xs font-bold uppercase tracking-wider text-gray-500 mt-3 mb-1 px-1'>
+        {t('Characteristics')}
+      </h4>
+      <div className='grid grid-cols-5 h-20 text-white gap-1 mb-2'>
+        <TagTool title={t('Check walking')} label={t('Walking?')} id='reveal-walking' onClick={() => toggleRevealCharacteristic('Walking')} active={patient.revealedWalking} bgColor='bg-blue-600' />
+        <TagTool title={t('Check severe bleeding')} label={t('Severe bleeding?')} id='reveal-bleeding' onClick={() => toggleRevealCharacteristic('Bleeding')} active={patient.revealedBleeding} bgColor='bg-blue-600' />
+        <TagTool title={t('Check talking')} label={t('Talking?')} id='reveal-talking' onClick={() => toggleRevealCharacteristic('Talking')} active={patient.revealedTalking} bgColor='bg-blue-600' />
+        <TagTool title={t('Check penetrating injury')} label={t('Penetrating injury?')} id='reveal-penetrating' onClick={() => toggleRevealCharacteristic('Penetrating')} active={patient.revealedPenetrating} bgColor='bg-blue-600' />
+        <TagTool title={t('Check breathing')} label={t('Breathing?')} id='reveal-breathing' onClick={() => toggleRevealCharacteristic('Breathing')} active={patient.revealedBreathing} bgColor='bg-blue-600' />
+      </div>
+
       <TagRow>
         <TagCell title={t('Breathing')} span={4}>
           {patient.revealedBreathing ? (patient.breathing ? t('Yes') : t('No')) : '--'}
@@ -84,17 +96,6 @@ const TriageTag: FunctionComponent = () => {
       </TagRow>
 
       <h4 className='text-xs font-bold uppercase tracking-wider text-gray-500 mt-4 mb-1 px-1'>
-        {t('Characteristics')}
-      </h4>
-      <div className='grid grid-cols-5 h-20 text-white gap-1 mb-2'>
-        <TagTool title={t('Check walking')} label={t('Walking?')} id='reveal-walking' onClick={() => toggleRevealCharacteristic('Walking')} active={patient.revealedWalking} bgColor='bg-blue-600' />
-        <TagTool title={t('Check severe bleeding')} label={t('Severe bleeding?')} id='reveal-bleeding' onClick={() => toggleRevealCharacteristic('Bleeding')} active={patient.revealedBleeding} bgColor='bg-blue-600' />
-        <TagTool title={t('Check talking')} label={t('Talking?')} id='reveal-talking' onClick={() => toggleRevealCharacteristic('Talking')} active={patient.revealedTalking} bgColor='bg-blue-600' />
-        <TagTool title={t('Check penetrating injury')} label={t('Penetrating injury?')} id='reveal-penetrating' onClick={() => toggleRevealCharacteristic('Penetrating')} active={patient.revealedPenetrating} bgColor='bg-blue-600' />
-        <TagTool title={t('Check breathing')} label={t('Breathing?')} id='reveal-breathing' onClick={() => toggleRevealCharacteristic('Breathing')} active={patient.revealedBreathing} bgColor='bg-blue-600' />
-      </div>
-
-      <h4 className='text-xs font-bold uppercase tracking-wider text-gray-500 mt-2 mb-1 px-1'>
         {t('Actions')}
       </h4>
       <div className='grid grid-cols-3 h-20 text-white gap-1 mb-2'>
